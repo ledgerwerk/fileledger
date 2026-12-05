@@ -1,0 +1,31 @@
+[taxonomy]
+name = "personal-files-v1"
+min_confidence = 0.85
+
+[[categories]]
+id = "finance.invoice"
+description = "Invoices, bills, receipts, and payment requests."
+
+[[categories]]
+id = "finance.tax"
+description = "Tax returns, tax notices, tax certificates, and supporting tax documents."
+
+[[categories]]
+id = "personal.contract"
+description = "Contracts, agreements, subscriptions, leases, and terms signed or accepted by the user."
+
+[[categories]]
+id = "personal.insurance"
+description = "Insurance policies, claims, statements, and insurer correspondence."
+
+[[categories]]
+id = "knowledge.programming"
+description = "Programming books, technical notes, API documentation, source-oriented learning material."
+
+[[categories]]
+id = "knowledge.ai"
+description = "AI, machine learning, language models, research papers, and related technical material."
+
+[[categories]]
+id = "manual"
+description = "Product manuals, setup guides, operating instructions, and datasheets."

@@ -1,0 +1,67 @@
+[build-system]
+requires = ["setuptools>=80", "setuptools-scm>=8"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fileledger"
+dynamic = ["version"]
+description = "Content-addressed file catalog, cross-PC duplicate finder, and optional Jev classifier."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "FileLedger contributors" }]
+keywords = ["files", "duplicates", "sqlite", "blake3", "jev", "pdf"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+]
+dependencies = [
+  "blake3>=1,<2",
+  "typer>=0.16,<1",
+  "rich>=13,<15",
+]
+
+[project.optional-dependencies]
+jev = [
+  "pyjev>=0.2,<1",
+  "pymupdf>=1.24,<2",
+]
+dev = [
+  "pytest>=8,<10",
+  "ruff>=0.9,<1",
+  "build>=1,<2",
+]
+
+[project.scripts]
+fileledger = "fileledger.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["fileledger*"]
+
+[tool.setuptools.package-data]
+fileledger = ["py.typed", "taxonomy.example.toml"]
+
+[tool.setuptools_scm]
+version_file = "fileledger/_version.py"
+fallback_version = "0.0.0"
+parentdir_prefix_version = "fileledger-"
+local_scheme = "no-local-version"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
